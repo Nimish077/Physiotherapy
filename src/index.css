@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette matched to PhysioCare Logo */
+  --color-brand-navy: #013a63;
+  --color-brand-navy-dark: #00233d;
+  --color-brand-navy-light: #0a5282;
+  --color-brand-teal: #00979d;
+  --color-brand-teal-dark: #00787d;
+  --color-brand-teal-light: #14b8be;
+  --color-brand-mint: #e6f5f5;
+  --color-brand-sky: #ecf4f9;
+
+  /* Surfaces */
+  --color-surface-canvas: #f8fbfc;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f1f6f8;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Elevation */
+  --shadow-soft: 0 10px 30px -12px rgba(1, 58, 99, 0.08), 0 4px 12px -6px rgba(1, 58, 99, 0.04);
+  --shadow-card-hover: 0 24px 48px -18px rgba(1, 58, 99, 0.14), 0 8px 20px -10px rgba(0, 151, 157, 0.12);
+  --shadow-glass: 0 16px 40px -12px rgba(1, 58, 99, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: #1e293b;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(1, 58, 99, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-dot-grid-light {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(120deg, #013a63 0%, #007d85 55%, #00979d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+  }
+}
